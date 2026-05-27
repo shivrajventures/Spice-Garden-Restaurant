@@ -1,1 +1,520 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spice Garden — Authentic Lucknowi Cuisine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #C8410A;
+    --saffron-light: #F5E6DC;
+    --gold: #D4820A;
+    --cream: #FBF5EE;
+    --dark: #1C0F00;
+    --text: #3B2000;
+    --muted: #8B6A50;
+    --white: #FFFFFF;
+    --green: #2A5F2A;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
 
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(28,15,0,0.96);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 64px;
+    backdrop-filter: blur(8px);
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); letter-spacing: 0.5px; }
+  .logo span { color: var(--white); font-weight: 400; font-size: 0.75rem; display: block; letter-spacing: 3px; text-transform: uppercase; }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px; transition: color 0.2s; }
+  nav ul a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--saffron); color: white; padding: 8px 20px;
+    border-radius: 50px; text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #A03008; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1C0F00 0%, #3B1500 50%, #1a0800 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 80px 5% 40px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8410A' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(212,130,10,0.2); color: var(--gold);
+    border: 1px solid rgba(212,130,10,0.4); padding: 6px 18px; border-radius: 50px;
+    font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1.5rem;
+    animation: fadeDown 0.7s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--white); line-height: 1.15; margin-bottom: 1rem;
+    animation: fadeDown 0.8s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero p {
+    color: rgba(255,255,255,0.65); font-size: 1.05rem; max-width: 500px; margin: 0 auto 2rem;
+    line-height: 1.7; animation: fadeDown 0.8s 0.2s ease both;
+  }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeDown 0.8s 0.3s ease both; }
+  .btn-primary {
+    background: var(--saffron); color: white; padding: 14px 32px;
+    border-radius: 50px; text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .btn-primary:hover { background: #A03008; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: white; padding: 13px 32px;
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 50px;
+    text-decoration: none; font-weight: 400; font-size: 0.95rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .hero-stats {
+    position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 3rem; animation: fadeUp 0.8s 0.5s ease both;
+  }
+  .stat { text-align: center; }
+  .stat strong { display: block; font-size: 1.6rem; color: var(--gold); font-family: 'Playfair Display', serif; }
+  .stat span { font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* SECTION BASE */
+  section { padding: 80px 5%; }
+  .section-tag { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--saffron); font-weight: 500; margin-bottom: 0.5rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.8rem); color: var(--dark); line-height: 1.2; margin-bottom: 0.75rem; }
+  .section-sub { color: var(--muted); max-width: 520px; line-height: 1.7; }
+
+  /* MENU SECTION */
+  .menu-section { background: var(--cream); }
+  .menu-header { text-align: center; margin-bottom: 3rem; }
+  .menu-tabs { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+  .tab-btn {
+    padding: 8px 22px; border-radius: 50px; border: 1.5px solid #D4B89A;
+    background: transparent; color: var(--muted); font-size: 0.875rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--saffron); color: white; border-color: var(--saffron); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .menu-card {
+    background: white; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 2px 16px rgba(60,20,0,0.07); transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .menu-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(60,20,0,0.12); }
+  .menu-img {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; position: relative; overflow: hidden;
+  }
+  .menu-img.dal { background: linear-gradient(135deg, #FFECD2, #FCB69F); }
+  .menu-img.biryani { background: linear-gradient(135deg, #FFF3CD, #FFCC80); }
+  .menu-img.kebab { background: linear-gradient(135deg, #FFE0E0, #FFAB91); }
+  .menu-img.dessert { background: linear-gradient(135deg, #FFF8E1, #FFECB3); }
+  .menu-img.tikka { background: linear-gradient(135deg, #FCE4EC, #F8BBD9); }
+  .menu-img.korma { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); }
+  .veg-tag {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--green); color: white; font-size: 0.65rem;
+    padding: 3px 10px; border-radius: 50px; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .nonveg-tag {
+    position: absolute; top: 10px; left: 10px;
+    background: #B71C1C; color: white; font-size: 0.65rem;
+    padding: 3px 10px; border-radius: 50px; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .menu-body { padding: 1.25rem; }
+  .menu-body h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--dark); margin-bottom: 0.3rem; }
+  .menu-body p { color: var(--muted); font-size: 0.85rem; line-height: 1.5; margin-bottom: 0.75rem; }
+  .menu-footer { display: flex; align-items: center; justify-content: space-between; }
+  .price { font-size: 1.1rem; font-weight: 600; color: var(--saffron); }
+  .order-btn {
+    background: var(--saffron); color: white; border: none;
+    padding: 7px 18px; border-radius: 50px; font-size: 0.8rem; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: background 0.2s;
+  }
+  .order-btn:hover { background: #A03008; }
+
+  /* ABOUT */
+  .about-section { background: var(--dark); }
+  .about-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-visual {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 3rem; text-align: center;
+    font-size: 6rem; line-height: 1;
+  }
+  .about-text .section-tag { color: var(--gold); }
+  .about-text .section-title { color: white; }
+  .about-text p { color: rgba(255,255,255,0.6); line-height: 1.8; margin: 1rem 0; }
+  .feature-list { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .feature-list li { color: rgba(255,255,255,0.7); font-size: 0.9rem; display: flex; align-items: center; gap: 0.75rem; }
+  .feature-list li::before { content: '✦'; color: var(--gold); font-size: 0.6rem; }
+
+  /* GALLERY */
+  .gallery-section { background: var(--saffron-light); }
+  .gallery-header { text-align: center; margin-bottom: 2.5rem; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto; gap: 1rem; max-width: 900px; margin: 0 auto; }
+  .gallery-item {
+    border-radius: 12px; overflow: hidden;
+    font-size: 3.5rem; display: flex; align-items: center; justify-content: center;
+    aspect-ratio: 1; transition: transform 0.25s;
+    cursor: pointer;
+  }
+  .gallery-item:hover { transform: scale(1.03); }
+  .gallery-item:nth-child(1) { background: linear-gradient(135deg,#FFD3A5,#FD9A3A); grid-column: span 2; aspect-ratio: 2/1; font-size: 5rem; }
+  .gallery-item:nth-child(2) { background: linear-gradient(135deg,#A8E6CF,#56B870); }
+  .gallery-item:nth-child(3) { background: linear-gradient(135deg,#FFC3A0,#FF8960); }
+  .gallery-item:nth-child(4) { background: linear-gradient(135deg,#FFF3CD,#FFCC80); grid-column: span 1; }
+  .gallery-item:nth-child(5) { background: linear-gradient(135deg,#E0C3FC,#C084FC); grid-column: span 2; aspect-ratio: 2/1; font-size: 5rem; }
+
+  /* TESTIMONIALS */
+  .reviews-section { background: white; }
+  .reviews-header { text-align: center; margin-bottom: 3rem; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+  .review-card { background: var(--cream); border-radius: 16px; padding: 1.75rem; position: relative; }
+  .stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; margin-bottom: 0.75rem; }
+  .review-card p { color: var(--text); line-height: 1.7; font-size: 0.9rem; margin-bottom: 1rem; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 0.75rem; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--saffron); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.85rem; }
+  .reviewer-info strong { display: block; font-size: 0.875rem; color: var(--dark); }
+  .reviewer-info span { font-size: 0.775rem; color: var(--muted); }
+
+  /* LOCATION */
+  .location-section { background: var(--cream); }
+  .location-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .map-placeholder {
+    background: linear-gradient(135deg, #E8D5C4, #D4B49A);
+    border-radius: 16px; height: 280px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; position: relative; overflow: hidden;
+  }
+  .map-pin {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -60%);
+    background: var(--saffron); color: white; border-radius: 50% 50% 50% 0;
+    width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; rotate: -45deg; box-shadow: 0 4px 15px rgba(200,65,10,0.4);
+  }
+  .map-pin::after {
+    content: '📍'; font-size: 1rem; rotate: 45deg; display: block;
+  }
+  .location-info h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--dark); margin-bottom: 1.5rem; }
+  .info-row { display: flex; gap: 1rem; margin-bottom: 1.25rem; align-items: flex-start; }
+  .info-icon { font-size: 1.25rem; margin-top: 2px; }
+  .info-row strong { display: block; font-size: 0.9rem; color: var(--dark); margin-bottom: 0.2rem; }
+  .info-row p { font-size: 0.875rem; color: var(--muted); line-height: 1.5; }
+  .reserve-btn {
+    display: inline-block; background: var(--saffron); color: white;
+    padding: 14px 32px; border-radius: 50px; text-decoration: none;
+    font-weight: 500; font-size: 0.95rem; margin-top: 1rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .reserve-btn:hover { background: #A03008; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 2rem 5%;
+    font-size: 0.85rem; line-height: 1.8;
+  }
+  footer strong { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+  footer .footer-links { display: flex; gap: 2rem; justify-content: center; margin: 1rem 0; flex-wrap: wrap; }
+  footer .footer-links a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.8rem; transition: color 0.2s; }
+  footer .footer-links a:hover { color: var(--gold); }
+
+  /* WHATSAPP FLOAT */
+  .wa-float {
+    position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    background: #25D366; color: white; width: 56px; height: 56px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 32px rgba(37,211,102,0.7); }
+  }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+  @media (max-width: 768px) {
+    .about-inner, .location-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(5) { grid-column: span 2; }
+    nav ul { display: none; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Spice Garden<span>Lucknowi Cuisine</span></div>
+  <ul>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:+919876543210" class="nav-cta">📞 Reserve Table</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-badge">Since 1992 · Hazratganj, Lucknow</div>
+    <h1>Taste the<br><em>Soul of Awadh</em></h1>
+    <p>Authentic Lucknowi flavors crafted with century-old recipes. Dum Biryani, Seekh Kebabs, and more — straight from the heart of Nawabi tradition.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">🍽 View Menu</a>
+      <a href="#contact" class="btn-outline">📍 Find Us</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><strong>30+</strong><span>Years</span></div>
+    <div class="stat"><strong>50K+</strong><span>Guests</span></div>
+    <div class="stat"><strong>4.8★</strong><span>Rating</span></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div class="section-tag">Our Specialties</div>
+    <h2 class="section-title">Lucknow ka Zaika</h2>
+    <p class="section-sub" style="margin:0 auto;text-align:center;">Every dish is slow-cooked with the finest spices, honoring the Nawabi tradition of Awadhi cuisine.</p>
+  </div>
+  <div class="menu-tabs">
+    <button class="tab-btn active">All Items</button>
+    <button class="tab-btn">Starters</button>
+    <button class="tab-btn">Main Course</button>
+    <button class="tab-btn">Biryani</button>
+    <button class="tab-btn">Desserts</button>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-img biryani"><span class="nonveg-tag">Non-Veg</span>🍛</div>
+      <div class="menu-body">
+        <h3>Lucknowi Dum Biryani</h3>
+        <p>Slow-cooked basmati rice with tender mutton, saffron & aromatic spices. The pride of Awadh.</p>
+        <div class="menu-footer">
+          <span class="price">₹350</span>
+          <button class="order-btn">Order Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img kebab"><span class="nonveg-tag">Non-Veg</span>🥩</div>
+      <div class="menu-body">
+        <h3>Galouti Kebab</h3>
+        <p>Melt-in-the-mouth minced mutton kebabs — Lucknow's most iconic street delicacy, perfected over generations.</p>
+        <div class="menu-footer">
+          <span class="price">₹280</span>
+          <button class="order-btn">Order Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img dal"><span class="veg-tag">Veg</span>🫕</div>
+      <div class="menu-body">
+        <h3>Dal Makhani</h3>
+        <p>Black lentils slow-simmered overnight in butter and cream. Rich, smoky, utterly satisfying.</p>
+        <div class="menu-footer">
+          <span class="price">₹220</span>
+          <button class="order-btn">Order Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img tikka"><span class="nonveg-tag">Non-Veg</span>🍗</div>
+      <div class="menu-body">
+        <h3>Chicken Tikka Masala</h3>
+        <p>Tandoor-grilled chicken in velvety tomato-cream masala. A crowd favourite, every single time.</p>
+        <div class="menu-footer">
+          <span class="price">₹310</span>
+          <button class="order-btn">Order Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img korma"><span class="veg-tag">Veg</span>🥘</div>
+      <div class="menu-body">
+        <h3>Paneer Shahi Korma</h3>
+        <p>Soft paneer cubes in a royal cashew-cardamom gravy. A Nawabi vegetarian masterpiece.</p>
+        <div class="menu-footer">
+          <span class="price">₹260</span>
+          <button class="order-btn">Order Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img dessert"><span class="veg-tag">Veg</span>🍮</div>
+      <div class="menu-body">
+        <h3>Shahi Tukda</h3>
+        <p>Fried bread soaked in sweetened milk, topped with rabri & saffron. Lucknow's royal dessert.</p>
+        <div class="menu-footer">
+          <span class="price">₹160</span>
+          <button class="order-btn">Order Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-visual">🏛️<br><small style="font-size:1rem;color:rgba(255,255,255,0.4);display:block;margin-top:1rem;font-family:'DM Sans',sans-serif;letter-spacing:2px;text-transform:uppercase">Est. 1992</small></div>
+    <div class="about-text">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">Three Decades of Nawabi Tradition</h2>
+      <p>Founded by Master Chef Imtiaz Ali in 1992, Spice Garden has been serving authentic Awadhi cuisine in the heart of Lucknow for over 30 years.</p>
+      <p>Our recipes are passed down through generations — unchanged, uncompromised. We use only the finest whole spices, locally sourced produce, and traditional cooking methods like Dum Pukht and wood-fire tandoor.</p>
+      <ul class="feature-list">
+        <li>Family-owned restaurant since 1992</li>
+        <li>100% fresh, locally sourced ingredients</li>
+        <li>Traditional Dum Pukht & Tandoor cooking</li>
+        <li>Catering available for weddings & events</li>
+        <li>Dine-in, Takeaway & Home Delivery</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header">
+    <div class="section-tag">Visual Feast</div>
+    <h2 class="section-title">Our Ambiance & Dishes</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">🍽️</div>
+    <div class="gallery-item">🌿</div>
+    <div class="gallery-item">🫕</div>
+    <div class="gallery-item">☕</div>
+    <div class="gallery-item">🏮</div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="reviews-header">
+    <div class="section-tag">What Our Guests Say</div>
+    <h2 class="section-title">Beloved by Lucknow</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"The Galouti Kebab here is absolutely unmatched. Melt-in-mouth texture, perfect spices — this is what Lucknow is famous for. We visit every weekend!"</p>
+      <div class="reviewer">
+        <div class="avatar">AK</div>
+        <div class="reviewer-info"><strong>Ankit Kapoor</strong><span>Lucknow, Google Review</span></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Brought my entire family for a birthday dinner. The Dum Biryani and Shahi Tukda were exceptional. Ambiance is royal, service is warm and attentive."</p>
+      <div class="reviewer">
+        <div class="avatar">RS</div>
+        <div class="reviewer-info"><strong>Ritu Srivastava</strong><span>Hazratganj, Zomato</span></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p>"Best authentic Lucknowi food in the city. The Korma and Dal Makhani are slow-cooked to perfection. Highly recommend for anyone wanting real Awadhi cuisine."</p>
+      <div class="reviewer">
+        <div class="avatar">MK</div>
+        <div class="reviewer-info"><strong>Mohd. Kashif</strong><span>Gomti Nagar, Swiggy</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / LOCATION -->
+<section class="location-section" id="contact">
+  <div class="location-inner">
+    <div>
+      <div class="map-placeholder">
+        🗺️
+        <div class="map-pin"></div>
+      </div>
+    </div>
+    <div class="location-info">
+      <h2>Find Us in Lucknow</h2>
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div><strong>Address</strong><p>12, Hazratganj Market, Near GPO,<br>Lucknow, Uttar Pradesh — 226001</p></div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🕐</div>
+        <div><strong>Opening Hours</strong><p>Mon–Sun: 12:00 PM – 11:00 PM<br>Last order: 10:30 PM</p></div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📞</div>
+        <div><strong>Call / WhatsApp</strong><p>+91 98765 43210<br>+91 75213 86420</p></div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🛵</div>
+        <div><strong>Home Delivery</strong><p>Available on Zomato & Swiggy<br>Also direct ordering via WhatsApp</p></div>
+      </div>
+      <a href="https://wa.me/919876543210" class="reserve-btn">💬 Reserve on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Spice Garden</strong>
+  <div class="footer-links">
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    <a href="#">Order Online</a>
+  </div>
+  <p>📍 12, Hazratganj, Lucknow &nbsp;|&nbsp; 📞 +91 98765 43210 &nbsp;|&nbsp; 🕐 12 PM – 11 PM Daily</p>
+  <p style="margin-top:0.5rem;font-size:0.75rem;opacity:0.5;">© 2025 Spice Garden. All rights reserved. Website by Shivam Bharti — shivrajventures.github.io</p>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/919876543210" class="wa-float" title="Chat on WhatsApp">💬</a>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Order buttons
+  document.querySelectorAll('.order-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const item = this.closest('.menu-card').querySelector('h3').textContent;
+      alert('📲 WhatsApp par order karein!\n\nItem: ' + item + '\n\nAbhi message karein: +91 98765 43210');
+    });
+  });
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
